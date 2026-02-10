@@ -4,47 +4,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sliderImages = [
     {
-      src: "assets/images/kitchen.jpg",
-      title: "Кухни на заказ",
-      desc: "Индивидуальные решения для вашей кухни"
+      src: 'assets/images/kitchen.jpg',
+      title: 'Кухни на заказ',
+      desc: 'Индивидуальные решения для вашей кухни'
     },
     {
-      src: "assets/images/wardrobe.jpg",
-      title: "Шкафы и гардеробные",
-      desc: "Системы хранения любой сложности"
+      src: 'assets/images/wardrobe.jpg',
+      title: 'Шкафы и гардеробные',
+      desc: 'Системы хранения любой сложности'
     },
     {
-      src: "assets/images/wall.jpg",
-      title: "Стенки и стеллажи",
-      desc: "Функциональная мебель для гостиной"
+      src: 'assets/images/wall.jpg',
+      title: 'Стенки и стеллажи',
+      desc: 'Функциональная мебель для гостиной'
     },
     {
-      src: "assets/images/bedroom.jpg",
-      title: "Спальни",
-      desc: "Уютные спальни на заказ"
+      src: 'assets/images/bedroom.jpg',
+      title: 'Спальни',
+      desc: 'Уютные спальни на заказ'
     },
     {
-      src: "assets/images/kids.jpg",
-      title: "Детские комнаты",
-      desc: "Безопасная мебель для детей"
+      src: 'assets/images/kids.jpg',
+      title: 'Детские комнаты',
+      desc: 'Безопасная мебель для детей'
     },
     {
-      src: "assets/images/hall.jpg",
-      title: "Прихожие",
-      desc: "Практичные решения для дома"
+      src: 'assets/images/hall.jpg',
+      title: 'Прихожие',
+      desc: 'Практичные решения для дома'
     },
     {
-      src: "assets/images/fittings.jpg",
-      title: "Фурнитура",
-      desc: "Качественные комплектующие"
+      src: 'assets/images/fittings.jpg',
+      title: 'Фурнитура',
+      desc: 'Качественные комплектующие'
     }
   ];
 
   const slider = document.querySelector('.slider');
   if (slider) {
-
     let currentIndex = 0;
-    let autoSlideInterval;
+    let autoSlideInterval = null;
+    let indicatorDots = [];
+
+    const FALLBACK_SLIDE_IMAGE = 'assets/images/banner.jpg';
 
     const img = document.getElementById('sliderImg');
     const title = document.getElementById('sliderText');
@@ -53,28 +55,53 @@ document.addEventListener('DOMContentLoaded', () => {
     const total = document.getElementById('totalSlides');
     const indicators = document.getElementById('sliderIndicators');
 
-    total.textContent = sliderImages.length;
+    if (!img || !title || !desc || !current || !total || !indicators) {
+      return;
+    }
+
+    const AVAILABLE_SLIDE_IMAGES = new Set([
+      'assets/images/kitchen.jpg',
+      'assets/images/banner.jpg'
+    ]);
+
+    const resolveSlideImage = (src) => {
+      if (!src || !AVAILABLE_SLIDE_IMAGES.has(src)) {
+        return `frontend/${FALLBACK_SLIDE_IMAGE}`;
+      }
+
+      return `frontend/${src}`;
+    };
+
+    const normalizedSlides = sliderImages.map((slide) => ({
+      ...slide,
+      src: resolveSlideImage(slide.src)
+    }));
+
+    total.textContent = normalizedSlides.length;
 
     function renderIndicators() {
       indicators.innerHTML = '';
-      sliderImages.forEach((_, i) => {
+      normalizedSlides.forEach((_, i) => {
         const dot = document.createElement('div');
         dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
         dot.addEventListener('click', () => goToSlide(i));
         indicators.appendChild(dot);
       });
+
+      indicatorDots = Array.from(indicators.children);
     }
 
     function updateSlider() {
       img.style.opacity = '0';
 
       setTimeout(() => {
-        img.src = sliderImages[currentIndex].src;
-        title.textContent = sliderImages[currentIndex].title;
-        desc.textContent = sliderImages[currentIndex].desc;
+        const activeSlide = normalizedSlides[currentIndex];
+        img.src = activeSlide.src;
+        title.textContent = activeSlide.title;
+        desc.textContent = activeSlide.desc;
         current.textContent = currentIndex + 1;
 
-        document.querySelectorAll('.slider-dot').forEach((dot, i) => {
+        indicatorDots.forEach((dot, i) => {
           dot.classList.toggle('active', i === currentIndex);
         });
 
@@ -83,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function changeSlide(step = 1) {
-      currentIndex = (currentIndex + step + sliderImages.length) % sliderImages.length;
+      currentIndex = (currentIndex + step + normalizedSlides.length) % normalizedSlides.length;
       updateSlider();
     }
 
@@ -94,15 +121,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startAutoSlide() {
+      if (autoSlideInterval) {
+        return;
+      }
       autoSlideInterval = setInterval(() => changeSlide(1), 5000);
     }
 
-    function resetAutoSlide() {
+    function stopAutoSlide() {
+      if (!autoSlideInterval) {
+        return;
+      }
       clearInterval(autoSlideInterval);
+      autoSlideInterval = null;
+    }
+
+    function resetAutoSlide() {
+      stopAutoSlide();
       startAutoSlide();
     }
 
     renderIndicators();
+    updateSlider();
     startAutoSlide();
 
     document.getElementById('prevSlide')?.addEventListener('click', () => {
@@ -115,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
       resetAutoSlide();
     });
 
-    slider.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+    slider.addEventListener('mouseenter', stopAutoSlide);
     slider.addEventListener('mouseleave', startAutoSlide);
   }
 
@@ -152,26 +191,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const animatedItems = document.querySelectorAll('.animate-on-scroll');
 
-  function handleScroll() {
-    animatedItems.forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight - 100) {
-        el.classList.add('visible');
-      }
-    });
-  }
+  if (animatedItems.length) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -100px 0px' });
 
-  window.addEventListener('scroll', handleScroll);
-  window.addEventListener('load', handleScroll);
+    animatedItems.forEach((el) => observer.observe(el));
+  }
 
   /* ===================== КНОПКА "НАВЕРХ" ===================== */
 
   const scrollTopBtn = document.getElementById('scrollToTop');
 
   if (scrollTopBtn) {
-    window.addEventListener('scroll', () => {
+    const toggleScrollTopButton = () => {
       scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
-    });
+    };
+
+    window.addEventListener('scroll', toggleScrollTopButton, { passive: true });
+    toggleScrollTopButton();
 
     scrollTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
