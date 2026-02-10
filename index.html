@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- метаданные для корректного отображения страницы -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- заголовок страницы в браузере -->
+    <title>Мебель на заказ</title>
+    
+    <!-- шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Golos Text (основной), Manrope (заголовки), Inter (резервный) -->
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- иконки Font Awesome -->
+    <link rel="stylesheet" href="frontend/assets/fontawesome/css/all.min.css">
+    
+    <!-- файл стилей -->
+    <link rel="stylesheet" href="frontend/assets/styles.css" />
+    
+    <!-- иконка сайта во вкладке браузера -->
+    <link rel="icon" type="image/x-icon" href="frontend/assets/images/">
+    
+    <!-- встроенные стили только для этой страницы -->
+    <style>
+        /* индикаторы для навигации по слайдеру */
+        .slider-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%); /* центрирование по горизонтали */
+            display: flex;
+            gap: 10px; /* расстояние между точками */
+            z-index: 10; /* поверх других элементов */
+        }
+        
+        /* стиль одной точки-индикатора */
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%; /* круглая форма */
+            background: rgba(255,255,255,0.5); /* полупрозрачный белый */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent; /* прозрачная граница по умолчанию */
+        }
+        
+        /* стиль активной точки */
+        .slider-dot.active {
+            background: var(--primary); /* основной цвет сайта */
+            transform: scale(1.2); /* увеличение активной точки */
+            border-color: white; /* белая обводка */
+        }
+        
+        /* анимация плавного появления элементов снизу вверх */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0; /* начальное состояние: невидимый */
+                transform: translateY(30px); /* сдвиг вниз на 30px */
+            }
+            to {
+                opacity: 1; /* конечное состояние: видимый */
+                transform: translateY(0); /* на обычной позиции */
+            }
+        }
+    </style>
+</head>
+
+<body>
+<!-- ШАПКА САЙТА -->
+<header class="header" role="banner">
+    <!-- затемнение фона для улучшения читаемости текста -->
+    <div class="header__overlay"></div>
+    
+    <!-- кнопка бургер-меню для мобильных устройств -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <i class="fas fa-bars"></i>
+    </button>
+        
+    <!-- основное содержимое шапки -->
+    <div class="header__inner">
+        <div class="header__logo">
+            <!-- главный заголовок сайта -->
+            <h1>Кухни<span>Шкафы</span></h1>
+            <!-- подзаголовок под логотипом -->
+            <p class="header__subtitle">Храним уют и тепло в вашем доме</p>
+        </div>
+        <!-- телефон для связи -->
+        <a href="tel:+79000000000" class="header__phone">
+            <i class="fas fa-phone"></i>
+            <span>+7 (499) 343-82-27</span>
+        </a>
+    </div>
+        
+    <!-- декоративные элементы по бокам шапки -->
+    <div class="header__ornament header__ornament--left"></div>
+    <div class="header__ornament header__ornament--right"></div>
+</header>
+
+<!-- БОКОВОЕ ВЫДВИЖНОЕ МЕНЮ -->
+<nav class="side-menu" id="sideMenu" aria-label="Навигация">
+    <!-- шапка бокового меню -->
+    <div class="side-menu__header">
+        <div class="side-menu__logo">
+            <!-- логотип в меню -->
+            <span>Кухни<span>Шкафы</span></span>
+        </div>
+        <!-- кнопка закрытия меню -->
+        <button id="menuClose" class="close-btn" aria-label="Закрыть меню">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- основная навигация в меню -->
+    <div class="side-menu__nav">
+        <!-- раздел "главная" (раскрыт по умолчанию) -->
+        <details open>
+            <summary>
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </summary>
+            <!-- ссылки на якоря текущей страницы -->
+            <a href="#about"><i class="fas fa-chevron-right"></i> О нас</a>
+            <a href="#services"><i class="fas fa-chevron-right"></i> Наши услуги</a>
+            <a href="#advantages"><i class="fas fa-chevron-right"></i> Преимущества</a>
+        </details>
+
+        <!-- раздел "каталог" -->
+        <details>
+            <summary>
+                <i class="fas fa-th-large"></i>
+                <span>Каталог</span>
+            </summary>
+            <!-- ссылки на страницу каталога с якорями -->
+            <a href="pages/catalog.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="pages/catalog.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="pages/catalog.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="pages/catalog.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="pages/catalog.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="pages/catalog.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="pages/catalog.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <!-- раздел "наши работы" -->
+        <details>
+            <summary>
+                <i class="fas fa-images"></i>
+                <span>Наши работы</span>
+            </summary>
+            <!-- ссылки на страницу работ с якорями -->
+            <a href="pages/works.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="pages/works.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="pages/works.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="pages/works.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="pages/works.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="pages/works.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="pages/works.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <!-- отдельные ссылки (без подменю) -->
+        <a href="pages/materials.html" class="side-menu__link">
+            <i class="fas fa-palette"></i>
+            <span>Материалы и расцветки</span>
+        </a>
+            
+        <!-- акцентная ссылка для призыва к действию -->
+        <a href="#measure" class="side-menu__link side-menu__link--accent">
+            <i class="fas fa-ruler-combined"></i>
+            <span>Вызвать замерщика</span>
+        </a>
+    </div>
+        
+    <!-- подвал бокового меню с контактами -->
+    <div class="side-menu__footer">
+        <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</p>
+        <a href="tel:+79000000000" class="side-menu__phone">
+            <i class="fas fa-phone"></i> +7 (499) 343-82-27
+        </a>
+    </div>
+</nav>
+
+<!-- ОСНОВНАЯ ГОРИЗОНТАЛЬНАЯ НАВИГАЦИЯ -->
+<nav class="nav-line" aria-label="Вторичная навигация">
+    <!-- ссылка на главную страницу (активная) -->
+    <a href="index.html" class="nav-link active">
+        <i class="fas fa-home"></i>
+        <span>Главная</span>
+    </a>
+    <!-- ссылка на страницу каталога -->
+    <a href="frontend/pages/catalog.html" class="nav-link">
+        <i class="fas fa-th-large"></i>
+        <span>Каталог</span>
+    </a>
+    <!-- ссылка на страницу работ -->
+    <a href="frontend/pages/works.html" class="nav-link">
+        <i class="fas fa-images"></i>
+        <span>Наши работы</span>
+    </a>
+    <!-- ссылка на страницу контактов -->
+    <a href="frontend/pages/contacts.html" class="nav-link">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Контакты</span>
+    </a>
+    <!-- выделенная ссылка для быстрого доступа к замеру -->
+    <a href="#measure" class="nav-link nav-link--highlight">
+        <i class="fas fa-ruler-combined"></i>
+        <span>Вызвать замерщика</span>
+    </a>
+</nav>
+
+<!-- ОСНОВНОЕ СОДЕРЖИМОЕ СТРАНИЦЫ -->
+<main>
+    <!-- СЕКЦИЯ СЛАЙДЕРА -->
+    <section class="slider-section" aria-label="Галерея работ">
+        <div class="slider-container">
+            <!-- основной контейнер слайдера -->
+            <div class="slider" id="slider">
+                <!-- кнопка перехода к предыдущему слайду -->
+                <button class="slider-btn prev" id="prevSlide" aria-label="Предыдущий слайд">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                    
+                <!-- текущий слайд -->
+                <div class="slider__slide">
+                    <!-- изображение слайда -->
+                    <img id="sliderImg" src="assets/images/kitchen.jpg" alt="Изображение" class="slider__image" />
+                    <!-- затемнение для лучшей читаемости текста -->
+                    <div class="slider__overlay"></div>
+                    <!-- текстовый контент поверх слайда -->
+                    <div class="slider__content">
+                        <h2 class="slider__title" id="sliderText">Кухни на заказ</h2>
+                        <p class="slider__description">Индивидуальные решения для вашей кухни</p>
+                        <!-- кнопка призыва к действию -->
+                        <a href="pages/catalog.html#kitchens" class="slider__cta">
+                            Смотреть каталог
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                    
+                <!-- кнопка перехода к следующему слайду -->
+                <button class="slider-btn next" id="nextSlide" aria-label="Следующий слайд">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+                
+            <!-- контейнер для точек-индикаторов (заполняется через JavaScript) -->
+            <div class="slider-indicators" id="sliderIndicators">
+                <!-- добавляются через JS -->
+            </div>
+                
+            <!-- счетчик слайдов (текущий/всего) -->
+            <div class="slider-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ПРЕИМУЩЕСТВ -->
+    <section class="advantages-section">
+        <div class="container">
+            <!-- заголовок секции с анимацией -->
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <p class="section-subtitle">Более 20 лет создаем мебель вашей мечты</p>
+            </div>
+                
+            <!-- сетка карточек преимуществ -->
+            <div class="advantages-grid">
+                <!-- карточка преимущества 1 -->
+                <div class="advantage-card animate-on-scroll">
+                    <div class="advantage-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Гарантия 5 лет</h3>
+                    <p>Длительная гарантия на все изделия и монтаж</p>
+                </div>
+                    
+                <!-- карточка преимущества 2 -->
+                <div class="advantage-card animate-on-scroll">
+                    <div class="advantage-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Сроки от 14 дней</h3>
+                    <p>Собственное производство позволяет быстро выполнять заказы</p>
+                </div>
+                    
+                <!-- карточка преимущества 3 -->
+                <div class="advantage-card animate-on-scroll">
+                    <div class="advantage-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Бесплатный замер при заключении договора</h3>
+                    <p>Выезд специалиста и 3D-визуализация бесплатно</p>
+                </div>
+                    
+                <!-- карточка преимущества 4 -->
+                <div class="advantage-card animate-on-scroll">
+                    <div class="advantage-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Экологичные материалы</h3>
+                    <p>Используем только безопасные сертифицированные материалы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ИНФОРМАЦИОННЫХ КАРТОЧЕК -->
+    <section class="info-section" id="about">
+        <div class="container">
+            <div class="info-grid">
+                <!-- карточка "о нас" -->
+                <div class="info-card animate-on-scroll" id="about-card">
+                    <div class="info-card__header">
+                        <div class="info-card__icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>О нас</h3>
+                    </div>
+                    <div class="info-card__body">
+                        <p>Мы создаём мебель на заказ более 20 лет. Индивидуальный подход к каждому клиенту и высокое качество материалов — наш приоритет.</p>
+                        <ul class="info-list">
+                            <li><i class="fas fa-check"></i> Собственное производство</li>
+                            <li><i class="fas fa-check"></i> Опытная команда дизайнеров</li>
+                            <li><i class="fas fa-check"></i> Более 1000 выполненных проектов</li>
+                        </ul>
+                    </div>
+                </div>
+                    
+                <!-- карточка "наши услуги" -->
+                <div class="info-card animate-on-scroll" id="services">
+                    <div class="info-card__header">
+                        <div class="info-card__icon">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                        <h3>Наши услуги</h3>
+                    </div>
+                    <div class="info-card__body">
+                        <ul class="service-list">
+                            <li>
+                                <i class="fas fa-cube"></i>
+                                <div>
+                                    <strong>3D-дизайн проект</strong>
+                                    <p>Визуализация до изготовления</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-hammer"></i>
+                                <div>
+                                    <strong>Изготовление</strong>
+                                    <p>На собственном производстве</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-tools"></i>
+                                <div>
+                                    <strong>Монтаж</strong>
+                                    <p>Профессиональная установка</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong>Гарантийное обслуживание</strong>
+                                    <p>5 лет на все изделия</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ФОРМЫ ЗАКАЗА ЗАМЕРЩИКА -->
+    <section class="form-section" id="measure">
+        <div class="container">
+            <div class="form-wrapper animate-on-scroll">
+                <!-- заголовок формы -->
+                <div class="form-header">
+                    <h2><i class="fas fa-ruler-combined"></i> Вызвать замерщика</h2>
+                    <p>Оставьте заявку и наш специалист приедет к вам</p>
+                </div>
+                    
+                <!-- форма обратной связи -->
+                <form class="form-modern" aria-label="Форма заказа замера">
+                    <!-- сетка полей формы -->
+                    <div class="form-grid">
+                        <!-- поле для ФИО -->
+                        <div class="form-group">
+                            <label for="fio">
+                                <i class="fas fa-user"></i>
+                                ФИО
+                            </label>
+                            <input id="fio" required name="fio" placeholder="Иванов Иван Иванович" />
+                        </div>
+                            
+                        <!-- поле для телефона -->
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                Телефон
+                            </label>
+                            <input id="phone" required name="phone" placeholder="+7 (900) 000-00-00" />
+                        </div>
+                            
+                        <!-- поле для email -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Эл. почта
+                            </label>
+                            <input id="email" required type="email" name="email" placeholder="example@mail.ru" />
+                        </div>
+                            
+                        <!-- выпадающий список для выбора типа мебели -->
+                        <div class="form-group">
+                            <label for="type">
+                                <i class="fas fa-couch"></i>
+                                Тип мебели
+                            </label>
+                            <select id="type" name="type">
+                                <option value="">Выберите тип мебели</option>
+                                <option value="kitchen">Кухни</option>
+                                <option value="wardrobe">Шкафы</option>
+                                <option value="wall">Стенки</option>
+                                <option value="bedroom">Спальни</option>
+                                <option value="children">Детские</option>
+                                <option value="hallway">Прихожие</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                            
+                        <!-- поле для адреса на всю ширину -->
+                        <div class="form-group form-group--full">
+                            <label for="address">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Адрес
+                            </label>
+                            <input id="address" name="address" placeholder="Город, улица, дом, квартира" />
+                        </div>
+                            
+                        <!-- текстовое поле для комментария на всю ширину -->
+                        <div class="form-group form-group--full">
+                            <label for="comment">
+                                <i class="fas fa-comment"></i>
+                                Комментарий (необязательно)
+                            </label>
+                            <textarea id="comment" name="comment" placeholder="Дополнительные пожелания, особенности помещения" rows="3"></textarea>
+                        </div>
+                    </div>
+                        
+                    <!-- подвал формы с кнопкой отправки -->
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-submit">
+                            <i class="fas fa-paper-plane"></i>
+                            Отправить заявку
+                        </button>
+                        <!-- примечание о защите данных -->
+                        <p class="form-note">
+                            <i class="fas fa-shield-alt"></i>
+                            Ваши данные защищены и не будут переданы третьим лицам
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- СЕКЦИЯ ГАЛЕРЕИ РАБОТ -->
+    <section class="gallery-section">
+        <div class="container">
+            <!-- заголовок секции галереи -->
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Наши работы</h2>
+                <p class="section-subtitle">Реализованные проекты</p>
+            </div>
+                
+            <!-- сетка карточек работ -->
+            <div class="gallery-grid">
+                <!-- карточка работы 1 -->
+                <article class="work-card animate-on-scroll">
+                    <div class="work-card__image">
+                        <img src="assets/images/work-kitchen.jpg" alt="Современная кухня" />
+                        <!-- наложение с кнопкой просмотра -->
+                        <div class="work-card__overlay">
+                            <a href="pages/works.html#kitchens" class="work-card__link">
+                                <i class="fas fa-expand"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card__body">
+                        <h4>Кухня "Милан"</h4>
+                        <p>Современная кухня из массива дуба с островом</p>
+                        <div class="work-card__meta">
+                        </div>
+                    </div>
+                </article>
+                    
+                <!-- карточка работы 2 -->
+                <article class="work-card animate-on-scroll">
+                    <div class="work-card__image">
+                        <img src="assets/images/work-wardrobe.jpg" alt="Гардеробная" />
+                        <div class="work-card__overlay">
+                            <a href="pages/works.html#wardrobes" class="work-card__link">
+                                <i class="fas fa-expand"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card__body">
+                        <h4>Гардеробная система</h4>
+                        <p>Вместительная гардеробная с подсветкой и зеркалами</p>
+                        <div class="work-card__meta">
+                        </div>
+                    </div>
+                </article>
+                    
+                <!-- карточка работы 3 -->
+                <article class="work-card animate-on-scroll">
+                    <div class="work-card__image">
+                        <img src="assets/images/work-children.jpg" alt="Детская комната" />
+                        <div class="work-card__overlay">
+                            <a href="pages/works.html#children" class="work-card__link">
+                                <i class="fas fa-expand"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="work-card__body">
+                        <h4>Детская "Сказка"</h4>
+                        <p>Игровая зона с рабочим местом и системой хранения</p>
+                        <div class="work-card__meta">
+                        </div>
+                    </div>
+                </article>
+            </div>
+                
+            <!-- кнопка для перехода ко всем работам -->
+            <div class="gallery-cta animate-on-scroll">
+                <a href="pages/works.html" class="btn btn-outline">
+                    <i class="fas fa-images"></i>
+                    Смотреть все работы
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ПОДВАЛ САЙТА -->
+<footer class="footer">
+    <div class="container">
+        <!-- Сетка колонок футера -->
+        <div class="footer-grid">
+            <!-- Колонка 1: Логотип и соцсети -->
+            <div class="footer-col footer-col--logo">
+                <div class="footer-logo">
+                    <h3>Кухни<span>Шкафы</span></h3>
+                    <p>Храним уют и тепло в вашем доме</p>
+                </div>
+                <!-- Иконки социальных сетей -->
+                <div class="footer-social">
+                    <a href="https://vk.com/kuhnyashkaff" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+                
+            <!-- Колонка 2: Контактная информация -->
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul class="footer-contacts">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>п. Лопатино, ЖК Государев дом, ул. Сухановская дом 5</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (499) 343-82-27">+7 (499) 343-82-27</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (926) 385-20-15">+7 (926) 385-20-15</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:domovoymeb@gmail.com">domovoymeb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00-18:00<br>Сб-Вс: 10:00-16:00</span>
+                    </li>
+                </ul>
+            </div>
+                
+            <!-- Колонка 3: Быстрые ссылки на услуги -->
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/catalog.html#kitchens">Кухни на заказ</a></li>
+                    <li><a href="pages/catalog.html#wardrobes">Шкафы и гардеробные</a></li>
+                    <li><a href="pages/catalog.html#walls">Стенки и стеллажи</a></li>
+                    <li><a href="pages/catalog.html#bedrooms">Спальни и гостиные</a></li>
+                    <li><a href="pages/catalog.html#children">Детские комнаты</a></li>
+                </ul>
+            </div>
+                
+            <!-- Колонка 4: Ссылки на разделы сайта -->
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="pages/works.html">Наши работы</a></li>
+                    <li><a href="pages/materials.html">Материалы</a></li>
+                    <li><a href="#measureForm">Замер и расчет</a></li>
+                    <li><a href="pages/contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+            
+        <!-- Нижняя часть футера -->
+        <div class="footer-bottom">
+            <!-- Копирайт -->
+            <p>&copy; 2026 КухниШкафы. Все права защищены.</p>
+            <!-- Юридические ссылки -->
+            <div class="footer-legal">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+        
+    <!-- Кнопка "Наверх" для быстрой прокрутки в начало -->
+    <button id="scrollToTop" class="scroll-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>
+
+<!-- Подключение основного JavaScript файла --> 
+<script src="frontend/assets/script.js" defer></script>
+
+</body>
+</html>

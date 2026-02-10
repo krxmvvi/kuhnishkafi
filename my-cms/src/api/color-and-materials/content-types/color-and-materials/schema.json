@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "colors_and_materials",
+  "info": {
+    "singularName": "color-and-materials",
+    "pluralName": "colors-and-materials",
+    "displayName": "color and materials"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "мдф",
+        "пластик"
+      ]
+    },
+    "image": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "furniture_types": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::furniture-type.furniture-type",
+      "inversedBy": "color_and_materials"
+    },
+    "material_category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::material-category.material-category",
+      "inversedBy": "color_and_materials"
+    }
+  }
+}

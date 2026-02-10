@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Наши работы - Мебель на заказ</title>
+    
+    <!-- шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- иконки Font Awesome -->
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    
+    <!-- файл стилей -->
+    <link rel="stylesheet" href="../assets/styles.css" />
+    
+    <!-- иконка сайта -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    
+    <script src="../assets/script.js" defer></script>
+</head>
+
+<body>
+<!-- ШАПКА САЙТА -->
+<header class="header" role="banner">
+    <div class="header__overlay"></div>
+    
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <i class="fas fa-bars"></i>
+    </button>
+        
+    <div class="header__inner">
+        <div class="header__logo">
+            <h1>Кухни<span>Шкафы</span></h1>
+            <p class="header__subtitle">Храним уют и тепло в вашем доме</p>
+        </div>
+        <a href="tel:+79000000000" class="header__phone">
+            <i class="fas fa-phone"></i>
+            <span>+7 (499) 343-82-27</span>
+        </a>
+    </div>
+        
+    <div class="header__ornament header__ornament--left"></div>
+    <div class="header__ornament header__ornament--right"></div>
+</header>
+
+<!-- БОКОВОЕ ВЫДВИЖНОЕ МЕНЮ -->
+<nav class="side-menu" id="sideMenu" aria-label="Навигация">
+    <div class="side-menu__header">
+        <div class="side-menu__logo">
+            <span>Кухни<span>Шкафы</span></span>
+        </div>
+        <button id="menuClose" class="close-btn" aria-label="Закрыть меню">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="side-menu__nav">
+        <details>
+            <summary>
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </summary>
+            <a href="../../index.html#about"><i class="fas fa-chevron-right"></i> О нас</a>
+            <a href="../../index.html#services"><i class="fas fa-chevron-right"></i> Наши услуги</a>
+            <a href="../../index.html#advantages"><i class="fas fa-chevron-right"></i> Преимущества</a>
+        </details>
+
+        <details>
+            <summary>
+                <i class="fas fa-th-large"></i>
+                <span>Каталог</span>
+            </summary>
+            <a href="catalog.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="catalog.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="catalog.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="catalog.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="catalog.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="catalog.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="catalog.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <details>
+            <summary>
+                <i class="fas fa-images"></i>
+                <span>Наши работы</span>
+            </summary>
+            <a href="works.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="works.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="works.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="works.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="works.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="works.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="works.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <a href="materials.html" class="side-menu__link">
+            <i class="fas fa-palette"></i>
+            <span>Материалы и расцветки</span>
+        </a>
+            
+        <a href="calculator.html" class="side-menu__link">
+            <i class="fas fa-calculator"></i>
+            <span>Рассчитать стоимость</span>
+        </a>
+            
+        <a href="../../index.html#measure" class="side-menu__link side-menu__link--accent">
+            <i class="fas fa-ruler-combined"></i>
+            <span>Вызвать замерщика</span>
+        </a>
+    </div>
+        
+    <div class="side-menu__footer">
+        <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</p>
+        <a href="tel:+79000000000" class="side-menu__phone">
+            <i class="fas fa-phone"></i> +7 (499) 343-82-27
+        </a>
+    </div>
+</nav>
+
+<!-- ГОРИЗОНТАЛЬНАЯ НАВИГАЦИЯ -->
+<nav class="nav-line" aria-label="Вторичная навигация">
+    <a href="../../index.html" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span>Главная</span>
+    </a>
+    <a href="catalog.html" class="nav-link">
+        <i class="fas fa-th-large"></i>
+        <span>Каталог</span>
+    </a>
+    <a href="works.html" class="nav-link active">
+        <i class="fas fa-images"></i>
+        <span>Наши работы</span>
+    </a>
+    <a href="contacts.html" class="nav-link">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Контакты</span>
+    </a>
+    <a href="../../index.html#measure" class="nav-link nav-link--highlight">
+        <i class="fas fa-ruler-combined"></i>
+        <span>Вызвать замерщика</span>
+    </a>
+</nav>
+
+<body>
+  <!-- Шапка страницы работ -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">Наши работы</h1>
+      <p class="page-subtitle">Реализованные проекты мебели на заказ с фотографиями до и после</p>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <main class="container">
+    <!-- Панель фильтров -->
+    <div class="catalog-filters">
+      <div class="filters-section">
+        <div class="filters-title">
+          <i class="fas fa-filter"></i>
+          <h2>Фильтр по типу проекта</h2>
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="loadWorks()">
+            <i class="fas fa-images"></i> Все проекты
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('kuhni')">
+            <i class="fas fa-utensils"></i> Кухни
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('shkafy')">
+            <i class="fas fa-wardrobe"></i> Шкафы
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('stenki')">
+            <i class="fas fa-tv"></i> Стенки
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('spalni')">
+            <i class="fas fa-bed"></i> Спальни
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('detskie')">
+            <i class="fas fa-child"></i> Детские
+          </button>
+          <button class="filter-btn" onclick="filterByCategory('prihozhie')">
+            <i class="fas fa-door-open"></i> Прихожие
+          </button>
+        </div>
+      </div>
+      
+      <div class="sorting-section">
+        <div class="filters-title">
+          <i class="fas fa-sort-amount-down"></i>
+          <h2>Сортировка</h2>
+        </div>
+        <div class="sort-buttons">
+          <button class="sort-btn" onclick="sortWorks('newest')">
+            <i class="fas fa-calendar-alt"></i> Сначала новые
+          </button>
+          <button class="sort-btn" onclick="sortWorks('oldest')">
+            <i class="fas fa-calendar"></i> Сначала старые
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Результаты -->
+    <div class="filter-results">
+      <div class="results-count">
+        Найдено проектов: <span id="results-count">0</span>
+      </div>
+      
+      <!-- Контейнер для работ -->
+      <div id="works-container" class="catalog-grid"></div>
+    </div>
+  </main>
+
+  <!-- Модальное окно для просмотра проекта -->
+  <div id="project-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Просмотр проекта</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <!-- Контент будет заполняться динамически -->
+      </div>
+    </div>
+  </div>
+
+ <script>
+    const BASE_URL = "http://localhost:1337";
+    let allWorks = [];
+    let currentWorks = [];
+    let currentFilter = 'all';
+    let currentSort = 'newest';
+
+    // Загрузка работ
+    async function loadWorks(url = `${BASE_URL}/api/works?populate=*`) {
+      try {
+        showLoading();
+        
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        
+        const result = await res.json();
+        console.log('API Response:', result);
+        
+        allWorks = result.data || [];
+        currentWorks = [...allWorks];
+        
+        currentFilter = 'all';
+        currentSort = 'newest';
+        
+        updateActiveFilterButton('all');
+        updateActiveSortButton('newest');
+        updateResultsCount();
+        
+        // Сортируем по умолчанию - новые первыми
+        sortWorks('newest', false);
+        
+      } catch (error) {
+        console.error("Ошибка загрузки работ:", error);
+        showError("Ошибка загрузки портфолио", error.message);
+      }
+    }
+
+    // Фильтрация по категории
+    async function filterByCategory(slug) {
+      try {
+        showLoading();
+        
+        currentFilter = slug;
+        updateActiveFilterButton(slug);
+        
+        let url;
+        if (slug === 'all') {
+          url = `${BASE_URL}/api/works?populate=*`;
+        } else {
+          url = `${BASE_URL}/api/works?populate=*&filters[category][slug][$eq]=${slug}`;
+        }
+        
+        const res = await fetch(url);
+        const result = await res.json();
+        
+        currentWorks = result.data || [];
+        
+        // Применяем текущую сортировку
+        if (currentSort) {
+          sortWorks(currentSort, false);
+        }
+        
+        updateResultsCount();
+        displayWorks(currentWorks);
+        
+      } catch (error) {
+        console.error("Ошибка фильтрации:", error);
+        showError("Ошибка фильтрации", error.message);
+      }
+    }
+
+    // Сортировка работ
+    function sortWorks(order, updateButton = true) {
+      currentSort = order;
+      
+      const sorted = [...currentWorks];
+      
+      if (order === 'newest') {
+        sorted.sort((a, b) => new Date(b.publishedAt || b.createdAt) - new Date(a.publishedAt || a.createdAt));
+      } else if (order === 'oldest') {
+        sorted.sort((a, b) => new Date(a.publishedAt || a.createdAt) - new Date(b.publishedAt || b.createdAt));
+      }
+      
+      if (updateButton) {
+        updateActiveSortButton(order);
+      }
+      
+      displayWorks(sorted);
+    }
+
+    // Обновление активной кнопки фильтра
+    function updateActiveFilterButton(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      const activeBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => {
+        if (filter === 'all') return btn.textContent.includes('Все проекты');
+        if (filter === 'kuhni') return btn.textContent.includes('Кухни');
+        if (filter === 'shkafy') return btn.textContent.includes('Шкафы');
+        if (filter === 'stenki') return btn.textContent.includes('Стенки');
+        if (filter === 'spalni') return btn.textContent.includes('Спальни');
+        if (filter === 'detskie') return btn.textContent.includes('Детские');
+        if (filter === 'prihozhie') return btn.textContent.includes('Прихожие');
+        return false;
+      });
+      
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Обновление активной кнопки сортировки
+    function updateActiveSortButton(sort) {
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      if (sort === 'newest') {
+        const newestBtn = document.querySelector('.sort-btn[onclick*="newest"]');
+        if (newestBtn) newestBtn.classList.add('active');
+      } else if (sort === 'oldest') {
+        const oldestBtn = document.querySelector('.sort-btn[onclick*="oldest"]');
+        if (oldestBtn) oldestBtn.classList.add('active');
+      }
+    }
+
+    // Обновление счетчика работ
+    function updateResultsCount() {
+      document.getElementById('results-count').textContent = currentWorks.length;
+    }
+
+    // Отображение работ
+    function displayWorks(works) {
+      const container = document.getElementById('works-container');
+      
+      if (!works || works.length === 0) {
+        container.innerHTML = `
+          <div class="no-products-message">
+            <div class="no-products-content">
+              <i class="fas fa-camera"></i>
+              <h3>Проекты не найдены</h3>
+              <p>В этой категории пока нет реализованных проектов</p>
+              <button class="btn btn-primary" onclick="loadWorks()">
+                <i class="fas fa-redo"></i> Показать все проекты
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      let html = '';
+      
+      works.forEach((work, index) => {
+        const title = work.title || 'Проект без названия';
+        const description = work.description || 'Описание проекта отсутствует';
+        const category = work.category?.name || 'Без категории';
+        const images = work.images || [];
+        const mainImage = images.length > 0 ? images[0] : null;
+        const imageUrl = mainImage ? `${BASE_URL}${mainImage.url}` : 
+          'https://via.placeholder.com/400x300/88b399/ffffff?text=Нет+фото';
+        
+        // Форматируем дату
+        const date = work.publishedAt || work.createdAt || work.updatedAt;
+        const formattedDate = date ? new Date(date).toLocaleDateString('ru-RU', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }) : 'Дата не указана';
+        
+        html += `
+          <div class="product-card" style="animation-delay: ${index * 0.1}s">
+            <div class="product-card__image">
+              <img src="${imageUrl}" alt="${title}" loading="lazy">
+              <div class="product-card__category">${category}</div>
+              ${images.length > 1 ? `
+                <div class="image-badge">
+                  <i class="fas fa-images"></i> ${images.length}
+                </div>
+              ` : ''}
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">${title}</h3>
+              <p class="product-card__description">${description.length > 100 ? description.substring(0, 100) + '...' : description}</p>
+              
+              <ul class="product-card__features">
+                <li><i class="fas fa-tag"></i> Категория: ${category}</li>
+                <li><i class="fas fa-calendar-alt"></i> Дата: ${formattedDate}</li>
+                <li><i class="fas fa-images"></i> Фото: ${images.length} шт.</li>
+              </ul>
+              
+              <div class="product-card__footer">
+                <div class="product-card__price">
+                  Посмотреть
+                  <span>подробности проекта</span>
+                </div>
+                <button class="product-card__btn" onclick="openWorkModal(${work.id})">
+                  <i class="fas fa-expand"></i> Подробнее
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+
+    // Открытие модального окна проекта
+    async function openWorkModal(workId) {
+      try {
+        const modal = document.getElementById('project-modal');
+        const modalBody = modal.querySelector('.modal-body');
+        
+        modalBody.innerHTML = `
+          <div class="modal-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Загрузка проекта...</p>
+          </div>
+        `;
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        let work = currentWorks.find(w => w.id === workId);
+        
+        if (!work) {
+          const response = await fetch(`${BASE_URL}/api/works/${workId}?populate=*`);
+          const result = await response.json();
+          work = result.data;
+        }
+        
+        if (!work) {
+          throw new Error('Проект не найден');
+        }
+        
+        const title = work.title || 'Проект без названия';
+        const description = work.description || 'Описание проекта отсутствует';
+        const category = work.category?.name || 'Без категории';
+        const images = work.images || [];
+        const materials = work.materials || 'Материалы не указаны';
+        const dimensions = work.dimensions || 'Размеры не указаны';
+        const projectDetails = work.details || 'Детали проекта отсутствуют';
+        
+        // Форматируем дату
+        const date = work.publishedAt || work.createdAt;
+        const formattedDate = date ? new Date(date).toLocaleDateString('ru-RU', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }) : 'Дата не указана';
+        
+        // Формируем галерею
+        let galleryHTML = '';
+        if (images.length > 0) {
+          galleryHTML = `
+            <div class="product-gallery">
+              <div class="main-image">
+                <img src="${BASE_URL}${images[0].url}" alt="${title}" id="main-image">
+              </div>
+              ${images.length > 1 ? `
+                <div class="thumbnail-container">
+                  ${images.map((img, index) => `
+                    <div class="thumbnail ${index === 0 ? 'active' : ''}" 
+                         onclick="changeMainImage('${BASE_URL}${img.url}', this)">
+                      <img src="${BASE_URL}${img.url}" alt="${title}">
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          galleryHTML = `
+            <div class="no-image">
+              <i class="fas fa-camera"></i>
+              <p>Фотографии проекта отсутствуют</p>
+            </div>
+          `;
+        }
+        
+        modalBody.innerHTML = `
+          <div class="modal-product">
+            <div class="modal-product__gallery">
+              ${galleryHTML}
+            </div>
+            <div class="modal-product__info">
+              <h2>${title}</h2>
+              
+              <div class="product-meta">
+                <span class="product-category">
+                  <i class="fas fa-tag"></i> ${category}
+                </span>
+                <span class="product-price">
+                  <i class="fas fa-calendar-alt"></i> ${formattedDate}
+                </span>
+              </div>
+              
+              <div class="product-details">
+                <h3><i class="fas fa-info-circle"></i> Описание проекта</h3>
+                <p>${description}</p>
+                
+                <h3><i class="fas fa-list"></i> Детали проекта</h3>
+                <ul class="details-list">
+                  <li><strong>Категория:</strong> ${category}</li>
+                  <li><strong>Материалы:</strong> ${materials}</li>
+                  <li><strong>Размеры:</strong> ${dimensions}</li>
+                  <li><strong>Дата реализации:</strong> ${formattedDate}</li>
+                </ul>
+                
+                <h3><i class="fas fa-clipboard-check"></i> Особенности</h3>
+                <p>${projectDetails}</p>
+                
+                ${images.length > 0 ? `
+                  <div class="photo-count">
+                    <i class="fas fa-images"></i> Всего фотографий: ${images.length}
+                  </div>
+                ` : ''}
+              </div>
+              
+              <div class="modal-actions">
+                <button class="btn btn-primary" onclick="closeWorkModal()">
+                  <i class="fas fa-times"></i> Закрыть
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('modal-title').textContent = title;
+        
+      } catch (error) {
+        console.error("Ошибка открытия модального окна:", error);
+        const modalBody = document.querySelector('#project-modal .modal-body');
+        modalBody.innerHTML = `
+          <div class="modal-error">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Ошибка</h3>
+            <p>${error.message}</p>
+            <button class="btn btn-outline" onclick="closeWorkModal()">
+              Закрыть
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Смена главного изображения
+    function changeMainImage(src, element) {
+      const mainImage = document.getElementById('main-image');
+      if (mainImage) {
+        mainImage.style.opacity = '0';
+        setTimeout(() => {
+          mainImage.src = src;
+          mainImage.style.opacity = '1';
+        }, 200);
+        
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+          thumb.classList.remove('active');
+        });
+        element.classList.add('active');
+      }
+    }
+
+    // Закрытие модального окна работ
+    function closeWorkModal() {
+      document.getElementById('project-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Показать индикатор загрузки
+    function showLoading() {
+      document.getElementById('works-container').innerHTML = `
+        <div class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Загрузка проектов...</p>
+        </div>
+      `;
+    }
+
+    // Показать ошибку
+    function showError(title, message) {
+      document.getElementById('works-container').innerHTML = `
+        <div class="error-state">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>${title}</h3>
+          <p>${message}</p>
+          <button class="btn btn-primary" onclick="loadWorks()">
+            <i class="fas fa-redo"></i> Попробовать снова
+          </button>
+        </div>
+      `;
+    }
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+      loadWorks();
+      
+      // Обработчики модального окна
+      document.querySelector('.close-modal').addEventListener('click', closeWorkModal);
+      
+      document.getElementById('project-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeWorkModal();
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeWorkModal();
+      });
+      
+      // Проверяем URL параметры для фильтрации
+      const urlParams = new URLSearchParams(window.location.search);
+      const typeParam = urlParams.get('type');
+      if (typeParam) {
+        setTimeout(() => {
+          filterByCategory(typeParam);
+        }, 100);
+      }
+    });
+</script>
+</body>
+
+<!-- ПОДВАЛ САЙТА -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col footer-col--logo">
+                <div class="footer-logo">
+                    <h3>Кухни<span>Шкафы</span></h3>
+                    <p>Храним уют и тепло в вашем доме</p>
+                </div>
+                <div class="footer-social">
+                    <a href="https://vk.com/kuhnyashkaff" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+                
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul class="footer-contacts">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>п. Лопатино, ЖК Государев дом, ул. Сухановская дом 5</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (499) 343-82-27">+7 (499) 343-82-27</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (926) 385-20-15">+7 (926) 385-20-15</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:domovoymeb@gmail.com">domovoymeb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00-18:00<br>Сб-Вс: 10:00-16:00</span>
+                    </li>
+                </ul>
+            </div>
+                
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/catalog.html#kitchens">Кухни на заказ</a></li>
+                    <li><a href="pages/catalog.html#wardrobes">Шкафы и гардеробные</a></li>
+                    <li><a href="pages/catalog.html#walls">Стенки и стеллажи</a></li>
+                    <li><a href="pages/catalog.html#bedrooms">Спальни и гостиные</a></li>
+                    <li><a href="pages/catalog.html#children">Детские комнаты</a></li>
+                </ul>
+            </div>
+                
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <ul class="footer-links">
+                    <li><a href="../../index.html#about">О нас</a></li>
+                    <li><a href="pages/works.html">Наши работы</a></li>
+                    <li><a href="pages/materials.html">Материалы</a></li>
+                    <li><a href="../../index.html#measureForm">Замер и расчет</a></li>
+                    <li><a href="pages/contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+            
+        <div class="footer-bottom">
+            <p>&copy; 2026 КухниШкафы. Все права защищены.</p>
+            <div class="footer-legal">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+        
+    <button id="scrollToTop" class="scroll-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>
+
+<script src="frontend/assets/script.js" defer></script>
+
+</body>
+</html>

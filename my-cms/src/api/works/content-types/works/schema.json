@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "workss",
+  "info": {
+    "singularName": "works",
+    "pluralName": "workss",
+    "displayName": "works"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "richtext"
+    },
+    "photos": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "furniture_type": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::furniture-type.furniture-type",
+      "inversedBy": "works"
+    },
+    "material_categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::material-category.material-category",
+      "mappedBy": "work"
+    }
+  }
+}

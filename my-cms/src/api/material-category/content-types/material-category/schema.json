@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "material_categories",
+  "info": {
+    "singularName": "material-category",
+    "pluralName": "material-categories",
+    "displayName": "material category"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "color_and_materials": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::color-and-materials.color-and-materials",
+      "mappedBy": "material_category"
+    },
+    "catalogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::catalog.catalog",
+      "mappedBy": "material_category"
+    },
+    "work": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::works.works",
+      "inversedBy": "material_categories"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "furniture_types",
+  "info": {
+    "singularName": "furniture-type",
+    "pluralName": "furniture-types",
+    "displayName": "furniture type"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "catalogs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::catalog.catalog",
+      "mappedBy": "furniture_type"
+    },
+    "works": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::works.works",
+      "mappedBy": "furniture_type"
+    },
+    "color_and_materials": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::color-and-materials.color-and-materials",
+      "mappedBy": "furniture_types"
+    }
+  }
+}

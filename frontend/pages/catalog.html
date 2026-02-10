@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <!-- метаданные для корректного отображения страницы -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- заголовок страницы в браузере -->
+    <title>Мебель на заказ</title>
+    
+    <!-- шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Golos Text (основной), Manrope (заголовки), Inter (резервный) -->
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- иконки Font Awesome -->
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css">
+    
+    <!-- файл стилей -->
+    <link rel="stylesheet" href="../assets/styles.css" />
+    
+    <!-- иконка сайта во вкладке браузера -->
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <script src="../assets/script.js" defer></script>
+
+</head>
+
+<body>
+<!-- ШАПКА САЙТА -->
+<header class="header" role="banner">
+    <!-- затемнение фона для улучшения читаемости текста -->
+    <div class="header__overlay"></div>
+    
+    <!-- кнопка бургер-меню для мобильных устройств -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+        <i class="fas fa-bars"></i>
+    </button>
+        
+    <!-- основное содержимое шапки -->
+    <div class="header__inner">
+        <div class="header__logo">
+            <!-- главный заголовок сайта -->
+            <h1>Кухни<span>Шкафы</span></h1>
+            <!-- подзаголовок под логотипом -->
+            <p class="header__subtitle">Храним уют и тепло в вашем доме</p>
+        </div>
+        <!-- телефон для связи -->
+        <a href="tel:+79000000000" class="header__phone">
+            <i class="fas fa-phone"></i>
+            <span>+7 (499) 343-82-27</span>
+        </a>
+    </div>
+        
+    <!-- декоративные элементы по бокам шапки -->
+    <div class="header__ornament header__ornament--left"></div>
+    <div class="header__ornament header__ornament--right"></div>
+</header>
+
+<!-- БОКОВОЕ ВЫДВИЖНОЕ МЕНЮ -->
+<nav class="side-menu" id="sideMenu" aria-label="Навигация">
+    <!-- шапка бокового меню -->
+    <div class="side-menu__header">
+        <div class="side-menu__logo">
+            <!-- логотип в меню -->
+            <span>Кухни<span>Шкафы</span></span>
+        </div>
+        <!-- кнопка закрытия меню -->
+        <button id="menuClose" class="close-btn" aria-label="Закрыть меню">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- основная навигация в меню -->
+    <div class="side-menu__nav">
+        <!-- раздел "главная"  -->
+        <details>
+            <summary>
+                <i class="fas fa-home"></i>
+                <span>Главная</span>
+            </summary>
+            <!-- ссылки на якоря главной страницы -->
+            <a href="../../index.html#about"><i class="fas fa-chevron-right"></i> О нас</a>
+            <a href="../../index.html#services"><i class="fas fa-chevron-right"></i> Наши услуги</a>
+            <a href="../../index.html#advantages"><i class="fas fa-chevron-right"></i> Преимущества</a>
+        </details>
+
+        <!-- раздел "каталог" -->
+        <details>
+            <summary>
+                <i class="fas fa-th-large"></i>
+                <span>Каталог</span>
+            </summary>
+            <!-- ссылки на страницу каталога с якорями -->
+            <a href="catalog.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="catalog.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="catalog.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="catalog.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="catalog.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="catalog.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="catalog.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <!-- раздел "наши работы" -->
+        <details>
+            <summary>
+                <i class="fas fa-images"></i>
+                <span>Наши работы</span>
+            </summary>
+            <!-- ссылки на страницу работ с якорями -->
+            <a href="works.html?type=kitchens"><i class="fas fa-chevron-right"></i> Кухни</a>
+            <a href="works.html?type=wardrobes"><i class="fas fa-chevron-right"></i> Шкафы</a>
+            <a href="works.html?type=walls"><i class="fas fa-chevron-right"></i> Стенки</a>
+            <a href="works.html?type=bedrooms"><i class="fas fa-chevron-right"></i> Спальни</a>
+            <a href="works.html?type=children"><i class="fas fa-chevron-right"></i> Детские</a>
+            <a href="works.html?type=hallways"><i class="fas fa-chevron-right"></i> Прихожие</a>
+            <a href="works.html?type=fittings"><i class="fas fa-chevron-right"></i> Фурнитура</a>
+        </details>
+
+        <!-- отдельные ссылки (без подменю) -->
+        <a href="materials.html" class="side-menu__link">
+            <i class="fas fa-palette"></i>
+            <span>Материалы и расцветки</span>
+        </a>
+            
+        <a href="calculator.html" class="side-menu__link">
+            <i class="fas fa-calculator"></i>
+            <span>Рассчитать стоимость</span>
+        </a>
+            
+        <!-- акцентная ссылка для призыва к действию -->
+        <a href="../../index.html#measure" class="side-menu__link side-menu__link--accent">
+            <i class="fas fa-ruler-combined"></i>
+            <span>Вызвать замерщика</span>
+        </a>
+    </div>
+        
+    <!-- подвал бокового меню с контактами -->
+    <div class="side-menu__footer">
+        <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-18:00</p>
+        <a href="tel:+79000000000" class="side-menu__phone">
+            <i class="fas fa-phone"></i> +7 (499) 343-82-27
+        </a>
+    </div>
+</nav>
+
+<!-- ОСНОВНАЯ ГОРИЗОНТАЛЬНАЯ НАВИГАЦИЯ -->
+<nav class="nav-line" aria-label="Вторичная навигация">
+    <!-- ссылка на главную страницу -->
+    <a href="../../index.html" class="nav-link">
+        <i class="fas fa-home"></i>
+        <span>Главная</span>
+    </a>
+    <!-- ссылка на страницу каталога (активная)-->
+    <a href="catalog.html" class="nav-link active">
+        <i class="fas fa-th-large"></i>
+        <span>Каталог</span>
+    </a>
+    <!-- ссылка на страницу работ -->
+    <a href="works.html" class="nav-link">
+        <i class="fas fa-images"></i>
+        <span>Наши работы</span>
+    </a>
+    <!-- ссылка на страницу контактов -->
+    <a href="contacts.html" class="nav-link">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Контакты</span>
+    </a>
+    <!-- выделенная ссылка для быстрого доступа к замеру -->
+    <a href="../../index.html#measure" class="nav-link nav-link--highlight">
+        <i class="fas fa-ruler-combined"></i>
+        <span>Вызвать замерщика</span>
+    </a>
+</nav>
+
+<body>
+  <!-- Шапка страницы каталога -->
+  <div class="page-header">
+    <div class="container">
+      <h1 class="page-title">Каталог мебели</h1>
+      <p class="page-subtitle">Найдите идеальную мебель для вашего дома среди наших лучших коллекций</p>
+    </div>
+  </div>
+
+  <!-- Основной контент -->
+  <main class="container">
+    <!-- Панель фильтров и сортировки -->
+    <div class="catalog-filters">
+      <div class="filters-section">
+        <div class="filters-title">
+          <i class="fas fa-filter"></i>
+          <h2>Фильтр по типу мебели</h2>
+        </div>
+        <div class="filter-buttons">
+          <button class="filter-btn active" onclick="loadCatalog()">
+            <i class="fas fa-th-large"></i> Все
+          </button>
+          <button class="filter-btn" onclick="filterByType('kuhni')">
+            <i class="fas fa-utensils"></i> Кухни
+          </button>
+          <button class="filter-btn" onclick="filterByType('shkafy')">
+            <i class="fas fa-wardrobe"></i> Шкафы
+          </button>
+          <button class="filter-btn" onclick="filterByType('stenki')">
+            <i class="fas fa-tv"></i> Стенки
+          </button>
+          <button class="filter-btn" onclick="filterByType('spalni')">
+            <i class="fas fa-bed"></i> Спальни
+          </button>
+          <button class="filter-btn" onclick="filterByType('detskie')">
+            <i class="fas fa-child"></i> Детские
+          </button>
+          <button class="filter-btn" onclick="filterByType('prihozhie')">
+            <i class="fas fa-door-open"></i> Прихожие
+          </button>
+          <button class="filter-btn" onclick="filterByType('furnitura')">
+            <i class="fas fa-cogs"></i> Фурнитура
+          </button>
+        </div>
+      </div>
+      
+      <div class="sorting-section">
+        <div class="filters-title">
+          <i class="fas fa-sort-amount-down"></i>
+          <h2>Сортировка</h2>
+        </div>
+        <div class="sort-buttons">
+          <button class="sort-btn" onclick="sortProducts('asc')">
+            <i class="fas fa-sort-amount-up-alt"></i> По возрастанию цены
+          </button>
+          <button class="sort-btn" onclick="sortProducts('desc')">
+            <i class="fas fa-sort-amount-down-alt"></i> По убыванию цены
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Результаты фильтрации -->
+    <div class="filter-results">
+      <div class="results-count">
+        Найдено товаров: <span id="results-count">0</span>
+      </div>
+      
+      <!-- Контейнер для каталога -->
+      <div id="catalog-container" class="catalog-grid"></div>
+    </div>
+  </main>
+
+  <!-- Модальное окно для просмотра товара -->
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Просмотр товара</h2>
+        <span class="close-modal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <!-- Контент будет заполняться динамически -->
+      </div>
+    </div>
+  </div>
+
+ <script>
+    const BASE_URL = "http://localhost:1337";
+    let allProducts = [];
+    let currentProducts = [];
+    let currentFilter = 'all';
+    let currentSort = null;
+
+    // Загрузка каталога
+    async function loadCatalog(url = `${BASE_URL}/api/catalogs?populate=*`) {
+      try {
+        showLoading();
+        
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        
+        const result = await res.json();
+        console.log('API Response:', result);
+        
+        // Сохраняем все товары
+        allProducts = result.data || [];
+        currentProducts = [...allProducts];
+        
+        // Сбрасываем фильтры и сортировку
+        currentFilter = 'all';
+        currentSort = null;
+        
+        updateActiveFilterButton('all');
+        resetSortButtons();
+        updateResultsCount();
+        displayProducts(currentProducts);
+        
+      } catch (error) {
+        console.error("Ошибка загрузки каталога:", error);
+        showError("Ошибка загрузки каталога", error.message);
+      }
+    }
+
+    // Фильтрация по типу мебели
+    async function filterByType(slug) {
+      try {
+        showLoading();
+        
+        // Обновляем активный фильтр
+        currentFilter = slug;
+        updateActiveFilterButton(slug);
+        
+        let url;
+        if (slug === 'all') {
+          url = `${BASE_URL}/api/catalogs?populate=*`;
+        } else {
+          url = `${BASE_URL}/api/catalogs?populate=*&filters[furniture_type][slug][$eq]=${slug}`;
+        }
+        
+        const res = await fetch(url);
+        const result = await res.json();
+        
+        currentProducts = result.data || [];
+        
+        // Применяем текущую сортировку если есть
+        if (currentSort) {
+          sortProducts(currentSort, false); // false - не обновлять кнопку
+        }
+        
+        updateResultsCount();
+        displayProducts(currentProducts);
+        
+      } catch (error) {
+        console.error("Ошибка фильтрации:", error);
+        showError("Ошибка фильтрации", error.message);
+      }
+    }
+
+    // Сортировка товаров
+    function sortProducts(order, updateButton = true) {
+      currentSort = order;
+      
+      const sorted = [...currentProducts];
+      
+      if (order === 'asc') {
+        sorted.sort((a, b) => (a.price || 0) - (b.price || 0));
+      } else {
+        sorted.sort((a, b) => (b.price || 0) - (a.price || 0));
+      }
+      
+      // Обновляем активную кнопку сортировки
+      if (updateButton) {
+        updateActiveSortButton(order);
+      }
+      
+      displayProducts(sorted);
+    }
+
+    // Обновление активной кнопки фильтра
+    function updateActiveFilterButton(filter) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      const activeBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => {
+        if (filter === 'all') return btn.textContent.includes('Все');
+        if (filter === 'kuhni') return btn.textContent.includes('Кухни');
+        if (filter === 'shkafy') return btn.textContent.includes('Шкафы');
+        if (filter === 'stenki') return btn.textContent.includes('Стенки');
+        if (filter === 'spalni') return btn.textContent.includes('Спальни');
+        if (filter === 'detskie') return btn.textContent.includes('Детские');
+        if (filter === 'prihozhie') return btn.textContent.includes('Прихожие');
+        if (filter === 'furnitura') return btn.textContent.includes('Фурнитура');
+        return false;
+      });
+      
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // Обновление активной кнопки сортировки
+    function updateActiveSortButton(sort) {
+      // Сначала сбрасываем все
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      // Активируем нужную
+      if (sort === 'asc') {
+        const ascBtn = document.querySelector('.sort-btn[onclick*="asc"]');
+        if (ascBtn) ascBtn.classList.add('active');
+      } else if (sort === 'desc') {
+        const descBtn = document.querySelector('.sort-btn[onclick*="desc"]');
+        if (descBtn) descBtn.classList.add('active');
+      }
+    }
+
+    // Сброс кнопок сортировки
+    function resetSortButtons() {
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      currentSort = null;
+    }
+
+    // Обновление счетчика товаров
+    function updateResultsCount() {
+      document.getElementById('results-count').textContent = currentProducts.length;
+    }
+
+    // Отображение товаров
+    function displayProducts(products) {
+      const container = document.getElementById('catalog-container');
+      
+      if (!products || products.length === 0) {
+        container.innerHTML = `
+          <div class="no-products-message">
+            <div class="no-products-content">
+              <i class="fas fa-search"></i>
+              <h3>Товары не найдены</h3>
+              <p>Попробуйте выбрать другую категорию</p>
+              <button class="btn btn-primary" onclick="loadCatalog()">
+                <i class="fas fa-redo"></i> Показать все товары
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      
+      let html = '';
+      
+      products.forEach((item, index) => {
+        const title = item.title || 'Без названия';
+        const description = item.description || 'Описание отсутствует';
+        const price = item.price || 0;
+        const type = item.furniture_type?.name || 'Не указан';
+        const images = item.image || [];
+        const imageUrl = images.length > 0 ? `${BASE_URL}${images[0].url}` : 
+          'https://via.placeholder.com/400x300/88b399/ffffff?text=Нет+фото';
+        
+        html += `
+          <div class="product-card" style="animation-delay: ${index * 0.1}s">
+            <div class="product-card__image">
+              <img src="${imageUrl}" alt="${title}" loading="lazy">
+              <div class="product-card__category">${type}</div>
+              ${images.length > 1 ? `
+                <div class="image-badge">
+                  <i class="fas fa-images"></i> ${images.length}
+                </div>
+              ` : ''}
+            </div>
+            <div class="product-card__body">
+              <h3 class="product-card__title">${title}</h3>
+              <p class="product-card__description">${description}</p>
+              
+              <ul class="product-card__features">
+                <li><i class="fas fa-tag"></i> Тип: ${type}</li>
+                <li><i class="fas fa-cube"></i> Материал: ${item.material || 'Не указан'}</li>
+                <li><i class="fas fa-ruler-combined"></i> Размеры: ${item.dimensions || 'Не указаны'}</li>
+              </ul>
+              
+              <div class="product-card__footer">
+                <div class="product-card__price">
+                  ${price.toLocaleString()} ₽
+                  <span>от производителя</span>
+                </div>
+                <button class="product-card__btn" onclick="openProductModal(${item.id})">
+                  <i class="fas fa-expand"></i> Подробнее
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      container.innerHTML = html;
+    }
+
+    // Открытие модального окна
+    async function openProductModal(productId) {
+      try {
+        const modal = document.getElementById('product-modal');
+        const modalBody = modal.querySelector('.modal-body');
+        
+        modalBody.innerHTML = `
+          <div class="modal-loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Загрузка информации...</p>
+          </div>
+        `;
+        
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+        // Ищем товар в текущем списке
+        let product = currentProducts.find(p => p.id === productId);
+        
+        if (!product) {
+          // Если не нашли, загружаем отдельно
+          const response = await fetch(`${BASE_URL}/api/catalogs/${productId}?populate=*`);
+          const result = await response.json();
+          product = result.data;
+        }
+        
+        if (!product) {
+          throw new Error('Товар не найден');
+        }
+        
+        const title = product.title || 'Без названия';
+        const description = product.description || 'Описание отсутствует';
+        const price = product.price || 0;
+        const type = product.furniture_type?.name || 'Не указан';
+        const images = product.image || [];
+        const material = product.material || 'Материал не указан';
+        const dimensions = product.dimensions || 'Размеры не указаны';
+        const features = product.features || 'Дополнительные характеристики отсутствуют';
+        
+        // Формируем галерею
+        let galleryHTML = '';
+        if (images.length > 0) {
+          galleryHTML = `
+            <div class="product-gallery">
+              <div class="main-image">
+                <img src="${BASE_URL}${images[0].url}" alt="${title}" id="main-image">
+              </div>
+              ${images.length > 1 ? `
+                <div class="thumbnail-container">
+                  ${images.map((img, index) => `
+                    <div class="thumbnail ${index === 0 ? 'active' : ''}" 
+                         onclick="changeMainImage('${BASE_URL}${img.url}', this)">
+                      <img src="${BASE_URL}${img.url}" alt="${title}">
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else {
+          galleryHTML = `
+            <div class="no-image">
+              <i class="fas fa-image"></i>
+              <p>Изображение отсутствует</p>
+            </div>
+          `;
+        }
+        
+        modalBody.innerHTML = `
+          <div class="modal-product">
+            <div class="modal-product__gallery">
+              ${galleryHTML}
+            </div>
+            <div class="modal-product__info">
+              <h2>${title}</h2>
+              
+              <div class="product-meta">
+                <span class="product-category">
+                  <i class="fas fa-tag"></i> ${type}
+                </span>
+                <span class="product-price">
+                  <i class="fas fa-tag"></i> ${price.toLocaleString()} ₽
+                </span>
+              </div>
+              
+              <div class="product-details">
+                <h3><i class="fas fa-info-circle"></i> Описание</h3>
+                <p>${description}</p>
+                
+                <h3><i class="fas fa-list"></i> Характеристики</h3>
+                <ul class="details-list">
+                  <li><strong>Материал:</strong> ${material}</li>
+                  <li><strong>Размеры:</strong> ${dimensions}</li>
+                  <li><strong>Дополнительно:</strong> ${features}</li>
+                </ul>
+              </div>
+              
+              <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeModal()">
+                  <i class="fas fa-times"></i> Закрыть
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById('modal-title').textContent = title;
+        
+      } catch (error) {
+        console.error("Ошибка открытия модального окна:", error);
+        const modalBody = document.querySelector('#product-modal .modal-body');
+        modalBody.innerHTML = `
+          <div class="modal-error">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Ошибка</h3>
+            <p>${error.message}</p>
+            <button class="btn btn-outline" onclick="closeModal()">
+              Закрыть
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    // Смена главного изображения
+    function changeMainImage(src, element) {
+      const mainImage = document.getElementById('main-image');
+      if (mainImage) {
+        mainImage.style.opacity = '0';
+        setTimeout(() => {
+          mainImage.src = src;
+          mainImage.style.opacity = '1';
+        }, 200);
+        
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+          thumb.classList.remove('active');
+        });
+        element.classList.add('active');
+      }
+    }
+
+    // Закрытие модального окна
+    function closeModal() {
+      document.getElementById('product-modal').style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Показать индикатор загрузки
+    function showLoading() {
+      document.getElementById('catalog-container').innerHTML = `
+        <div class="loading-state">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Загрузка каталога...</p>
+        </div>
+      `;
+    }
+
+    // Показать ошибку
+    function showError(title, message) {
+      document.getElementById('catalog-container').innerHTML = `
+        <div class="error-state">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>${title}</h3>
+          <p>${message}</p>
+          <button class="btn btn-primary" onclick="loadCatalog()">
+            <i class="fas fa-redo"></i> Попробовать снова
+          </button>
+        </div>
+      `;
+    }
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+      loadCatalog();
+      
+      // Обработчики модального окна
+      document.querySelector('.close-modal').addEventListener('click', closeModal);
+      
+      document.getElementById('product-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    });
+</script>
+</body>
+
+<!-- ПОДВАЛ САЙТА -->
+<footer class="footer">
+    <div class="container">
+        <!-- Сетка колонок футера -->
+        <div class="footer-grid">
+            <!-- Колонка 1: Логотип и соцсети -->
+            <div class="footer-col footer-col--logo">
+                <div class="footer-logo">
+                    <h3>Кухни<span>Шкафы</span></h3>
+                    <p>Храним уют и тепло в вашем доме</p>
+                </div>
+                <!-- Иконки социальных сетей -->
+                <div class="footer-social">
+                    <a href="https://vk.com/kuhnyashkaff" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+                
+            <!-- Колонка 2: Контактная информация -->
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul class="footer-contacts">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>п. Лопатино, ЖК Государев дом, ул. Сухановская дом 5</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (499) 343-82-27">+7 (499) 343-82-27</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+7 (926) 385-20-15">+7 (926) 385-20-15</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:domovoymeb@gmail.com">domovoymeb@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Пн-Пт: 9:00-18:00<br>Сб-Вс: 10:00-16:00</span>
+                    </li>
+                </ul>
+            </div>
+                
+            <!-- Колонка 3: Быстрые ссылки на услуги -->
+            <div class="footer-col">
+                <h4>Услуги</h4>
+                <ul class="footer-links">
+                    <li><a href="pages/catalog.html#kitchens">Кухни на заказ</a></li>
+                    <li><a href="pages/catalog.html#wardrobes">Шкафы и гардеробные</a></li>
+                    <li><a href="pages/catalog.html#walls">Стенки и стеллажи</a></li>
+                    <li><a href="pages/catalog.html#bedrooms">Спальни и гостиные</a></li>
+                    <li><a href="pages/catalog.html#children">Детские комнаты</a></li>
+                </ul>
+            </div>
+                
+            <!-- Колонка 4: Ссылки на разделы сайта -->
+            <div class="footer-col">
+                <h4>Компания</h4>
+                <ul class="footer-links">
+                    <li><a href="../../index.html#about">О нас</a></li>
+                    <li><a href="pages/works.html">Наши работы</a></li>
+                    <li><a href="pages/materials.html">Материалы</a></li>
+                    <li><a href="../../index.html#measureForm">Замер и расчет</a></li>
+                    <li><a href="pages/contacts.html">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+            
+        <!-- Нижняя часть футера -->
+        <div class="footer-bottom">
+            <!-- Копирайт -->
+            <p>&copy; 2026 КухниШкафы. Все права защищены.</p>
+            <!-- Юридические ссылки -->
+            <div class="footer-legal">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Пользовательское соглашение</a>
+            </div>
+        </div>
+    </div>
+        
+    <!-- Кнопка "Наверх" для быстрой прокрутки в начало -->
+    <button id="scrollToTop" class="scroll-top" aria-label="Наверх">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>
+
+<!-- Подключение основного JavaScript файла --> 
+<script src="frontend/assets/script.js" defer></script>
+
+</body>
+</html>
